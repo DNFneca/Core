@@ -64,6 +64,7 @@ public class SerializerRegistry {
         }
         builder.setPrettyPrinting();
         gson = builder.create();
+        isDirty = false;
         return gson;
     }
 }

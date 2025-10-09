@@ -1,29 +1,31 @@
 package org.civlabs.core.CustomPlayer.Option;
 
-import lombok.Getter;
-import lombok.Setter;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.bukkit.*;
+import org.civlabs.core.Core;
+import org.civlabs.core.Registry.PlayerOptionRegistry;
+import org.civlabs.core.Util.Pair;
+import org.civlabs.core.Util.Triplet;
+import org.jetbrains.annotations.NotNull;
 
 public class PlayerOptions {
-    @Getter
-    @Setter
-    private boolean isAdvancedClassesGUIEnabled = false;
-    @Getter
-    @Setter
-    private boolean isSoundEnabled = true;
-    @Getter
-    @Setter
-    private boolean isNewRecipeGUIIteration = false;
-    @Getter
-    @Setter
-    private Material defaultBackgroundMaterial = Material.LIGHT_GRAY_STAINED_GLASS_PANE;
+    private PlayerOptions() { }
 
-    public PlayerOptions() {
-
+    public static void init() {
+        PlayerOptionRegistry.INSTANCE.register(
+                new NamespacedKey(Core.getInstance(), "material"),
+                Triplet.of(
+                        Material.class,
+                        Material::valueOf,
+                        Object::toString
+                )
+        );
+        PlayerOptionRegistry.INSTANCE.register(
+                new NamespacedKey(Core.getInstance(), "sound"),
+                Triplet.of(
+                        NamespacedKey.class,
+                        NamespacedKey::fromString,
+                        Object::toString
+                )
+        );
     }
-
 }

@@ -26,12 +26,7 @@ public class CustomPlayerManager implements Listener {
     private final static ConcurrentHashMap<UUID, CustomPlayer> customPlayers = new ConcurrentHashMap<>();
     @Getter
     @Setter
-    private Consumer<Player> onPlayerJoin = player -> {
-        CustomPlayer customPlayer = load(player.getUniqueId());
-        if (customPlayer == null) {
-            addCustomPlayer(new CustomPlayer(player.getUniqueId()));
-        }
-    };
+    private Consumer<Player> onPlayerJoin = _ -> {};
     @Getter
     @Setter
     private Consumer<AsyncPlayerPreLoginEvent> onPrePlayerJoin = player -> {

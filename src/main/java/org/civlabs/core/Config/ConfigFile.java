@@ -7,7 +7,7 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import lombok.Getter;
 import org.bukkit.plugin.Plugin;
-import org.civlabs.core.Options.Pair;
+import org.civlabs.core.Util.Pair;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;

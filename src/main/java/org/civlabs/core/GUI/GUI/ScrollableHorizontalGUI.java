@@ -4,13 +4,11 @@ import lombok.Getter;
 import lombok.Setter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.civlabs.core.GUI.GUIItem.GUIItem;
 import org.civlabs.core.GUI.GUIOption.GUIPlaceOption;
 import org.civlabs.core.GUI.GUIOption.GUIPlacement;
-import org.civlabs.core.Options.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,7 +76,7 @@ public class ScrollableHorizontalGUI extends GUI {
 
         if (scrollIndex == 0) {
             if (getParentGUI() == null) {
-                this.getItems().removeField(GUIPlaceOption.SHOULD_PLACE_BACK.getGuiPlacement().slotFunction().apply(this));
+                this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.getGuiPlacement().slotFunction().apply(this));
                 getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, false);
             } else {
                 getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, true);
@@ -86,7 +84,7 @@ public class ScrollableHorizontalGUI extends GUI {
         }
 
         if (visibleItems.size() < (itemIndex + offset)) {
-            this.getItems().removeField(GUIPlaceOption.SHOULD_PLACE_BACK.getGuiPlacement().slotFunction().apply(this));
+            this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.getGuiPlacement().slotFunction().apply(this));
             getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, false);
         } else {
             getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, true);

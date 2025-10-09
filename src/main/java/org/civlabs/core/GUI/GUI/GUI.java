@@ -11,18 +11,13 @@ import org.bukkit.inventory.Inventory;
 import org.civlabs.core.Core;
 import org.civlabs.core.GUI.GUIField.GUIItems;
 import org.civlabs.core.GUI.GUIField.GUIPlacementOptions;
-import org.civlabs.core.GUI.GUIItem.GUIItem;
 import org.civlabs.core.GUI.GUIOption.GUIOptions;
 import org.civlabs.core.GUI.GUIOption.GUIPlaceOption;
-import org.civlabs.core.GUI.GUIOption.GUIPlacement;
 import org.civlabs.core.Manager.CustomPlayerManager;
 import org.civlabs.core.Manager.GUIManager;
-import org.civlabs.core.Options.Pair;
 import org.civlabs.core.Registry.GUIPlaceOptionRegistry;
-import org.civlabs.core.Util.ComponentUtils;
 import org.civlabs.core.Util.ItemUtils;
 
-import java.util.Map;
 import java.util.UUID;
 
 public abstract class GUI {
@@ -96,7 +91,7 @@ public abstract class GUI {
                 items.putField(i, ItemUtils.makeGUIItemOfType(
                         CustomPlayerManager.getCustomPlayer(
                                 player.getUniqueId()
-                        ).option(new NamespacedKey(Core.getInstance(), "defaultBackGroundMaterial")).getValue(Material.class),
+                        ).option(new NamespacedKey(Core.getInstance(), "defaultBackGroundMaterial")).getValue(),
                         ""));
             }
         }

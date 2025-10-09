@@ -62,6 +62,6 @@ public class ListGUI extends GUI {
         for (int i = getSize() - (18 + (getSize()/9 - 2) * 2); i < show.size(); i++) {
             items.add(show.get(i));
         }
-        new ListGUI(Component.text("Search Results"), 54, getPlacementOptions().all(), items).setParentGUI(this).open(player);
+        new ListGUI(getTitle(), getSize(), getPlacementOptions().all(), items).setParentGUI(this).open(player);
     }
 }

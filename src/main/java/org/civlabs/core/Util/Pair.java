@@ -1,4 +1,4 @@
-package org.civlabs.core.Options;
+package org.civlabs.core.Util;
 
 public record Pair<K, V>(K firstValue, V secondValue) {
     public static <K, V> Pair<K, V> of(K firstValue, V secondValue) {

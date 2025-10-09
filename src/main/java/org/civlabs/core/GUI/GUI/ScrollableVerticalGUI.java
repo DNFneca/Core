@@ -10,7 +10,6 @@ import org.bukkit.inventory.ItemStack;
 import org.civlabs.core.GUI.GUIItem.GUIItem;
 import org.civlabs.core.GUI.GUIOption.GUIPlaceOption;
 import org.civlabs.core.GUI.GUIOption.GUIPlacement;
-import org.civlabs.core.Options.Pair;
 
 import java.util.ArrayList;
 import java.util.List;

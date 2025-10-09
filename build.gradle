@@ -17,7 +17,7 @@ def git = Grgit.open(currentDir: project.rootDir)
 def commitsCount = git.log().size()
 def lastTag;
 if (git.tag.list().size() == 0) {
-    lastTag = "0.0.1"
+    lastTag = "0.1"
 } else {
     lastTag = git.tag.list().findLast().name
 }
@@ -28,7 +28,7 @@ publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/Emergent-Civilization/Core")
+            url = uri("https://maven.pkg.github.com/DNFneca/Core")
             credentials {
                 username = project.findProperty("gpr.user")
                 password = project.findProperty("gpr.key")
@@ -131,7 +131,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.processResources {
-    filesMatching("plugin.yml") {
+    filesMatching("paper-plugin.yml") {
         expand(
                 version: project.version
         )
@@ -142,7 +142,7 @@ processResources {
     def props = [version: version]
     inputs.properties props
     filteringCharset 'UTF-8'
-    filesMatching('plugin.yml') {
+    filesMatching('paper-plugin.yml') {
         expand props
     }
 }

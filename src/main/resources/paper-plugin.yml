@@ -1,13 +1,14 @@
 name: Core
 version: ${version}
 main: org.civlabs.core.Core
+bootstrapper: org.civlabs.core.CoreBootstrapper.CoreBootstrapper
 api-version: '1.21'
 load: STARTUP
 folia-supported: true
-depend:
-  - ProtocolLib
+dependencies:
+  server:
+    ProtocolLib:
+      load: BEFORE
+      required: true
 authors: [ DNFneca ]
 description: Lyphea
-commands:
-  reloadconfig:
-  test:

@@ -4,6 +4,8 @@ import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
+import io.papermc.paper.command.brigadier.BasicCommand;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -16,17 +18,10 @@ import org.civlabs.core.Core;
 import org.civlabs.core.Scheduler.Scheduler;
 import org.jetbrains.annotations.NotNull;
 
-public class ReloadConfigExecutor implements CommandExecutor {
+public class ReloadConfigExecutor implements BasicCommand {
 
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        Bukkit.getGlobalRegionScheduler().execute(Core.getInstance(), () -> {
-            if (sender.isOp()) {
-                ConfigFilesManager.reloadConfigFiles();
-                return;
-            }
-            sender.sendMessage("You do not have permission to reload the config");
-        });
-        return true;
+    public void execute(CommandSourceStack commandSourceStack, String[] args) {
+        Scheduler.runTask(ConfigFilesManager::reloadConfigFiles);
     }
 }

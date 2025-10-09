@@ -4,6 +4,8 @@ import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
+import io.papermc.paper.command.brigadier.BasicCommand;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -18,11 +20,11 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class TestExecutor implements CommandExecutor {
+public class TestExecutor implements BasicCommand {
 
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if (sender instanceof Player player && player.isOp()) {
+    public void execute(CommandSourceStack commandSourceStack, String[] args) {
+        if (commandSourceStack.getExecutor() instanceof Player player && player.isOp()) {
             new ListGUI(Component.text("List"), 27, List.of(
                     ItemStack.of(Material.STRING),
                     ItemStack.of(Material.STRING),
@@ -40,10 +42,8 @@ public class TestExecutor implements CommandExecutor {
                     ItemStack.of(Material.STRING),
                     ItemStack.of(Material.STRING)
             )).open(player);
-            sender.sendMessage(Component.text("success"));
-            return true;
+            return;
         }
-        sender.sendMessage(Component.text("Only oped players can execute this command!"));
-        return true;
+        commandSourceStack.getExecutor().sendMessage(Component.text("Only oped players can execute this command!"));
     }
 }

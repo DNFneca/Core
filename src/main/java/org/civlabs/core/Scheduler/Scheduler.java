@@ -5,10 +5,17 @@ import org.civlabs.core.Core;
 
 public final class Scheduler {
 
-    private static final boolean isFolia = Bukkit.getVersion().contains("Folia");
+    private static boolean isFolia() {
+        try {
+            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
 
     public static void runTask(Runnable runnable) {
-        if (isFolia) {
+        if (isFolia()) {
             Bukkit.getGlobalRegionScheduler().execute(Core.getInstance(), runnable);
         } else {
             Bukkit.getScheduler().runTask(Core.getInstance(), runnable);
@@ -16,7 +23,7 @@ public final class Scheduler {
     }
 
     public static void runTaskAsynchronously(Runnable runnable) {
-        if (isFolia) {
+        if (isFolia()) {
             Bukkit.getAsyncScheduler().runNow(Core.getInstance(), scheduledTask -> runnable.run());
         } else {
             Bukkit.getScheduler().runTaskAsynchronously(Core.getInstance(), runnable);
@@ -24,7 +31,7 @@ public final class Scheduler {
     }
 
     public static void runTaskAfter(Runnable runnable, int ticks) {
-        if (isFolia) {
+        if (isFolia()) {
             Bukkit.getGlobalRegionScheduler().runDelayed(Core.getInstance(), scheduledTask -> runnable.run(), ticks);
         } else {
             Bukkit.getScheduler().runTaskLater(Core.getInstance(), runnable, ticks);
