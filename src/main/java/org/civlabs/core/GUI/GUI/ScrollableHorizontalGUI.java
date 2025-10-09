@@ -7,12 +7,16 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.civlabs.core.GUI.GUIItem.GUIItem;
-import org.civlabs.core.GUI.GUIOption.GUIPlaceOption;
+import org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOption;
+import org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOptions;
 import org.civlabs.core.GUI.GUIOption.GUIPlacement;
+import org.civlabs.core.Registry.RegistryReference;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import static org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOptions.*;
 
 public class ScrollableHorizontalGUI extends GUI {
     @Getter
@@ -21,40 +25,22 @@ public class ScrollableHorizontalGUI extends GUI {
     @Getter
     private final List<GUIItem> visibleItems = new ArrayList<>(0);
 
-    private final GUIPlaceOption SCROLLABLE_HORIZONTAL_BACK = new GUIPlaceOption("scrollable_horizontal_back",
-            GUIPlacement.of(gui -> gui.getSize() - 8),
-            new GUIItem(Material.ARROW, "Back")
-                    .addOnClick((gui) -> back((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN)
-                    .addOnClick((gui) -> back((Player) getInventory().getViewers().getFirst(), 7), ClickType.SHIFT_LEFT));
-
-    private final GUIPlaceOption SCROLLABLE_HORIZONTAL_NEXT = new GUIPlaceOption("scrollable_horizontal_next",
-            GUIPlacement.of(gui -> gui.getSize() - 1),
-            new GUIItem(Material.ARROW, "Next")
-                    .addOnClick((gui) -> next((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN)
-                    .addOnClick((gui) -> next((Player) getInventory().getViewers().getFirst(), 7), ClickType.SHIFT_LEFT));
 
 
-    public ScrollableHorizontalGUI(Component title, int size, List<GUIItem> items, Map<GUIPlaceOption, Boolean> placementOptions) {
+    public ScrollableHorizontalGUI(Component title, int size, List<GUIItem> items, List<RegistryReference<GUIPlaceOption>> placementOptions) {
         super(title, size);
-        getPlacementOptions().putFields(placementOptions);
+        getPlacementOptions().addFields(placementOptions);
         visibleItems.addAll(items);
-        overridePlacementOptions();
     }
 
     public ScrollableHorizontalGUI(Component title, int size, List<GUIItem> items) {
         super(title, size);
-        getPlacementOptions().putFields(Map.of(GUIPlaceOption.SHOULD_PLACE_EXIT, true,
-                SCROLLABLE_HORIZONTAL_NEXT, true,
-                SCROLLABLE_HORIZONTAL_BACK, true,
-                GUIPlaceOption.SHOULD_PLACE_SEARCH, false,
-                GUIPlaceOption.SHOULD_PLACE_BACK_TO_DIFFERENT_MENU, true));
+        getPlacementOptions().addField(SHOULD_PLACE_EXIT);
+        getPlacementOptions().addField(SCROLLABLE_HORIZONTAL_NEXT);
+        getPlacementOptions().addField(SCROLLABLE_HORIZONTAL_BACK);
+        getPlacementOptions().addField(SHOULD_PLACE_SEARCH);
+        getPlacementOptions().addField(SHOULD_PLACE_BACK_TO_DIFFERENT_MENU);
         visibleItems.addAll(items);
-        overridePlacementOptions();
-    }
-
-    private void overridePlacementOptions() {
-        getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, true);
-        getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_NEXT, true);
     }
 
     @Override
@@ -76,18 +62,18 @@ public class ScrollableHorizontalGUI extends GUI {
 
         if (scrollIndex == 0) {
             if (getParentGUI() == null) {
-                this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.getGuiPlacement().slotFunction().apply(this));
-                getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, false);
+                this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.value().getGuiPlacement().getSlotFunction().apply(this));
+                getPlacementOptions().removeField(SCROLLABLE_HORIZONTAL_BACK);
             } else {
-                getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, true);
+                getPlacementOptions().addField(SCROLLABLE_HORIZONTAL_BACK);
             }
         }
 
         if (visibleItems.size() < (itemIndex + offset)) {
-            this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.getGuiPlacement().slotFunction().apply(this));
-            getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, false);
+            this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.value().getGuiPlacement().getSlotFunction().apply(this));
+            getPlacementOptions().removeField(SCROLLABLE_HORIZONTAL_BACK);
         } else {
-            getPlacementOverride().putField(SCROLLABLE_HORIZONTAL_BACK, true);
+            getPlacementOptions().addField(SCROLLABLE_HORIZONTAL_BACK);
         }
 
         super.open(player);

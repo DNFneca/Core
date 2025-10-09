@@ -8,12 +8,17 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import org.civlabs.core.GUI.GUIItem.GUIItem;
-import org.civlabs.core.GUI.GUIOption.GUIPlaceOption;
+import org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOption;
+import org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOptions;
 import org.civlabs.core.GUI.GUIOption.GUIPlacement;
+import org.civlabs.core.Registry.RegistryReference;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import static org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOptions.SCROLLABLE_VERTICAL_BACK;
+import static org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOptions.SCROLLABLE_VERTICAL_NEXT;
 
 public class ScrollableVerticalGUI extends GUI {
     @Getter
@@ -22,40 +27,22 @@ public class ScrollableVerticalGUI extends GUI {
     @Getter
     private final List<ItemStack> visibleItems = new ArrayList<>(0);
 
-    private final GUIPlaceOption SCROLLABLE_VERTICAL_BACK = new GUIPlaceOption("scrollable_vertical_back",
-            GUIPlacement.of(gui -> gui.getSize() - 1),
-            new GUIItem(Material.ARROW, "Up")
-                    .addOnClick((gui) -> back((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN)
-                    .addOnClick((gui) -> back((Player) getInventory().getViewers().getFirst(), 7), ClickType.SHIFT_LEFT));
-
-    private final GUIPlaceOption SCROLLABLE_VERTICAL_NEXT = new GUIPlaceOption("scrollable_vertical_next",
-            GUIPlacement.of(gui -> 8),
-            new GUIItem(Material.ARROW, "Down")
-                    .addOnClick((gui) -> next((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN)
-                    .addOnClick((gui) -> next((Player) getInventory().getViewers().getFirst(), 7), ClickType.SHIFT_LEFT));
-
-    public ScrollableVerticalGUI(Component title, int size, List<ItemStack> items, Map<GUIPlaceOption, Boolean> placementOptions) {
+    public ScrollableVerticalGUI(Component title, int size, List<ItemStack> items, List<RegistryReference<GUIPlaceOption>> placementOptions) {
         super(title, size);
-        getPlacementOptions().putFields(placementOptions);
+        getPlacementOptions().addFields(placementOptions);
         visibleItems.addAll(items);
-        overridePlacementOptions();
     }
 
     public ScrollableVerticalGUI(Component title, int size, List<ItemStack> items) {
         super(title, size);
-        getPlacementOptions().putFields(Map.of(GUIPlaceOption.SHOULD_PLACE_EXIT, true,
-                SCROLLABLE_VERTICAL_NEXT, true,
-                SCROLLABLE_VERTICAL_BACK, true,
-                GUIPlaceOption.SHOULD_PLACE_SEARCH, false,
-                GUIPlaceOption.SHOULD_PLACE_BACK_TO_DIFFERENT_MENU, true));
+        getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_EXIT);
+        getPlacementOptions().addField(SCROLLABLE_VERTICAL_NEXT);
+        getPlacementOptions().addField(SCROLLABLE_VERTICAL_BACK);
+        getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_SEARCH);
+        getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_BACK_TO_DIFFERENT_MENU);
         visibleItems.addAll(items);
-        overridePlacementOptions();
     }
 
-    private void overridePlacementOptions() {
-        getPlacementOverride().putField(SCROLLABLE_VERTICAL_NEXT, true);
-        getPlacementOverride().putField(SCROLLABLE_VERTICAL_BACK, true);
-    }
 
     @Override
     public void open(Player player) {
@@ -73,17 +60,17 @@ public class ScrollableVerticalGUI extends GUI {
 
         if (scrollIndex == 0) {
             if (getParentGUI() == null) {
-                this.getItems().removeField(SCROLLABLE_VERTICAL_BACK.getGuiPlacement().slotFunction().apply(this));
-                getPlacementOverride().putField(SCROLLABLE_VERTICAL_BACK, false);
+                this.getItems().removeField(SCROLLABLE_VERTICAL_BACK.value().getGuiPlacement().getSlotFunction().apply(this));
+                getPlacementOptions().removeField(SCROLLABLE_VERTICAL_BACK);
             } else {
-                getPlacementOverride().putField(SCROLLABLE_VERTICAL_BACK, true);
+                getPlacementOptions().addField(SCROLLABLE_VERTICAL_BACK);
             }
         }
         if (visibleItems.size() < (itemIndex + offset)) {
-            this.getItems().removeField(SCROLLABLE_VERTICAL_NEXT.getGuiPlacement().slotFunction().apply(this));
-            getPlacementOverride().putField(SCROLLABLE_VERTICAL_NEXT, false);
+            this.getItems().removeField(SCROLLABLE_VERTICAL_NEXT.value().getGuiPlacement().getSlotFunction().apply(this));
+            getPlacementOptions().removeField(SCROLLABLE_VERTICAL_NEXT);
         } else {
-            getPlacementOverride().putField(SCROLLABLE_VERTICAL_NEXT, true);
+            getPlacementOptions().addField(SCROLLABLE_VERTICAL_NEXT);
         }
 
         super.open(player);

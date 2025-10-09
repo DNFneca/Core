@@ -6,8 +6,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import org.civlabs.core.GUI.GUIItem.GUIItem;
-import org.civlabs.core.GUI.GUIOption.GUIPlaceOption;
-import org.civlabs.core.GUI.GUIOption.GUIPlacement;
+import org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOption;
+import org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOptions;
+import org.civlabs.core.Registry.RegistryReference;
 import org.civlabs.core.Util.ItemUtils;
 
 import java.util.ArrayList;
@@ -19,23 +20,15 @@ public class ListGUI extends GUI {
 
     public ListGUI(Component title, int size, List<ItemStack> items) {
         super(title, size);
-        this.getPlacementOptions().putField(GUIPlaceOption.SHOULD_PLACE_EXIT, true);
-        this.getPlacementOptions().putField(GUIPlaceOption.SHOULD_PLACE_SEARCH, true);
-        this.getPlacementOptions().putField(GUIPlaceOption.SHOULD_PLACE_BACK_TO_DIFFERENT_MENU, true);
+        this.getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_EXIT);
+        this.getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_SEARCH);
+        this.getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_BACK_TO_DIFFERENT_MENU);
         show.addAll(items);
     }
 
-    public ListGUI(Component title, int size, List<ItemStack> items, Map<GUIPlaceOption, Boolean> options) {
+    public ListGUI(Component title, int size, List<RegistryReference<GUIPlaceOption>> options, List<ItemStack> items) {
         super(title, size);
-        for (Map.Entry<GUIPlaceOption, Boolean> entry : options.entrySet()) {
-            getPlacementOptions().putField(entry.getKey(), entry.getValue());
-        }
-        show.addAll(items);
-    }
-
-    public ListGUI(Component title, int size, Map<GUIPlaceOption, Boolean> options, List<ItemStack> items) {
-        super(title, size);
-        getPlacementOptions().putFields(options);
+        getPlacementOptions().addFields(options);
         show.addAll(items);
     }
 

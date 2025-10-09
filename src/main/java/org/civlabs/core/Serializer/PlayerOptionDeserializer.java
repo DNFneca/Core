@@ -1,10 +1,9 @@
 package org.civlabs.core.Serializer;
 
 import com.google.gson.*;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.civlabs.core.CustomPlayer.Option.PlayerOption;
-import org.civlabs.core.Registry.PlayerOptionRegistry;
+import org.civlabs.core.CustomPlayer.Option.PlayerOptions;
 
 import java.lang.reflect.Type;
 import java.util.List;
@@ -21,7 +20,7 @@ public class PlayerOptionDeserializer extends CustomDeserializer<PlayerOption> {
         List<String> list = obj.keySet().stream().toList();
         if (list.getFirst() == null) return null;
         NamespacedKey namespacedKey = NamespacedKey.fromString(list.getFirst());
-        Object apply = PlayerOptionRegistry.INSTANCE.get(namespacedKey).secondValue().apply(obj.get(list.getFirst()).getAsString());
+        Object apply = PlayerOptions.PlayerOptions.get(namespacedKey).secondValue().apply(obj.get(list.getFirst()).getAsString());
         return new PlayerOption(apply, apply.getClass());
     }
 }

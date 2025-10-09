@@ -29,7 +29,6 @@ public final class Core extends JavaPlugin {
         this.getDataFolder().mkdirs();
 
         CustomPlayerManager.init();
-        PlayerOptions.init();
         GUIManager.init();
 
         PacketManager.init();

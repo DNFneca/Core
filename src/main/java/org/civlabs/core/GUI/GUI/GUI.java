@@ -3,7 +3,6 @@ package org.civlabs.core.GUI.GUI;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -12,10 +11,10 @@ import org.civlabs.core.Core;
 import org.civlabs.core.GUI.GUIField.GUIItems;
 import org.civlabs.core.GUI.GUIField.GUIPlacementOptions;
 import org.civlabs.core.GUI.GUIOption.GUIOptions;
-import org.civlabs.core.GUI.GUIOption.GUIPlaceOption;
+import org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOption;
+import org.civlabs.core.GUI.GUIOption.GUIPlaceOption.GUIPlaceOptions;
 import org.civlabs.core.Manager.CustomPlayerManager;
 import org.civlabs.core.Manager.GUIManager;
-import org.civlabs.core.Registry.GUIPlaceOptionRegistry;
 import org.civlabs.core.Util.ItemUtils;
 
 import java.util.UUID;
@@ -25,8 +24,6 @@ public abstract class GUI {
     private final GUIItems items = new GUIItems();
     @Getter
     private final GUIPlacementOptions placementOptions = new GUIPlacementOptions();
-    @Getter
-    private final GUIPlacementOptions placementOverride = new GUIPlacementOptions();
     @Getter
     private final GUIOptions options = new GUIOptions();
     @Getter
@@ -98,19 +95,15 @@ public abstract class GUI {
     }
 
     private void placeOption(GUIPlaceOption option) {
-        Integer slot = option.getGuiPlacement().slotFunction().apply(this);
+        Integer slot = option.getGuiPlacement().getSlotFunction().apply(this);
         if (slot == null || slot == -1) return;
         items.putField(slot, option.getGuiItem());
     }
 
     private void placeOptions() {
         if (placementOptions.isEmpty()) return;
-        for (GUIPlaceOption placement : GUIPlaceOptionRegistry.INSTANCE.all()) {
-            if (placementOverride.containsKey(placement) && placementOverride.getField(placement)) {
-                placeOption(placement);
-            } else if (placementOptions.containsKey(placement) && placementOptions.getField(placement)) {
-                placeOption(placement);
-            }
+        for (GUIPlaceOption placement : GUIPlaceOptions.GUIPlaceOptions.values()) {
+            placeOption(placement);
         }
     }
 

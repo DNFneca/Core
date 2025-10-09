@@ -1,31 +1,29 @@
 package org.civlabs.core.CustomPlayer.Option;
 
 import org.bukkit.*;
-import org.civlabs.core.Core;
-import org.civlabs.core.Registry.PlayerOptionRegistry;
-import org.civlabs.core.Util.Pair;
+import org.civlabs.core.Registry.CustomRegistry;
+import org.civlabs.core.Registry.Registry;
+import org.civlabs.core.Registry.RegistryReference;
 import org.civlabs.core.Util.Triplet;
-import org.jetbrains.annotations.NotNull;
+
+import java.lang.reflect.Type;
+import java.util.function.Function;
 
 public class PlayerOptions {
-    private PlayerOptions() { }
+    public static final Registry<Triplet<Type, Function<String, Object>, Function<Object, String>>> PlayerOptions = new CustomRegistry<>("PlayerOptions");
 
-    public static void init() {
-        PlayerOptionRegistry.INSTANCE.register(
-                new NamespacedKey(Core.getInstance(), "material"),
-                Triplet.of(
-                        Material.class,
-                        Material::valueOf,
-                        Object::toString
-                )
-        );
-        PlayerOptionRegistry.INSTANCE.register(
-                new NamespacedKey(Core.getInstance(), "sound"),
-                Triplet.of(
-                        NamespacedKey.class,
-                        NamespacedKey::fromString,
-                        Object::toString
-                )
-        );
-    }
+    public static final RegistryReference<Triplet<Type, Function<String, Object>, Function<Object, String>>> MATERIAL =
+            PlayerOptions.register("material",
+                    Triplet.of(
+                            Material.class,
+                            Material::valueOf,
+                            Object::toString
+                    ));
+    public static final RegistryReference<Triplet<Type, Function<String, Object>, Function<Object, String>>> SOUND =
+            PlayerOptions.register("sound",
+                    Triplet.of(
+                            NamespacedKey.class,
+                            NamespacedKey::fromString,
+                            Object::toString
+                    ));
 }
