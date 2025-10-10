@@ -45,7 +45,9 @@ def branchName = git.branch.current().name.replaceAll('[^a-zA-Z0-9._-]', '_')
 
 // === Compose version string ===
 // Format: major.minor.patch.build+timestamp-branch
-version = "${major}.${minor}.${patch}.${buildNumber}+${timestamp}-${branchName}"
+def fileVersion = "${major}.${minor}.${patch}.${buildNumber}+${timestamp}-${branchName}"
+
+version = "${major}.${minor}.${patch}-${branchName}"
 
 publishing {
     repositories {
@@ -61,7 +63,7 @@ publishing {
     publications {
         gpr(MavenPublication) {
             from components.java
-            artifactId = 'core'
+            artifactId = 'vblocks'
         }
     }
 }
@@ -156,13 +158,13 @@ tasks.withType(JavaCompile).configureEach {
 tasks.processResources {
     filesMatching("paper-plugin.yml") {
         expand(
-                version: project.version
+                version: fileVersion
         )
     }
 }
 
 processResources {
-    def props = [version: version]
+    def props = [version: fileVersion]
     inputs.properties props
     filteringCharset 'UTF-8'
     filesMatching('paper-plugin.yml') {
