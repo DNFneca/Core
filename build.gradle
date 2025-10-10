@@ -11,7 +11,7 @@ plugins {
     id 'maven-publish'
 }
 
-group = 'org.civlabs'
+group = 'me.dnfneca'
 
 // === Get latest tag (fallback to 0.1.0 if none exist) ===
 def git = Grgit.open(currentDir: project.rootDir)
@@ -51,7 +51,7 @@ publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/DNFneca/Core")
+            url = uri("https://maven.pkg.github.com/DNFneca/VBlocks")
             credentials {
                 username = project.findProperty("gpr.user")
                 password = project.findProperty("gpr.key")
@@ -122,8 +122,8 @@ shadowJar {
 
     configurations = [project.configurations.shadow]
 
-    relocate 'co.aikar.commands', 'org.civlabs.core.acf'
-    relocate 'co.aikar.locales', 'org.civlabs.core.locales'
+    relocate 'co.aikar.commands', 'me.dnfneca.vblocks.acf'
+    relocate 'co.aikar.locales', 'me.dnfneca.vblocks.locales'
 }
 
 tasks {

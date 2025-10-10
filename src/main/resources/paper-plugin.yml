@@ -1,7 +1,7 @@
-name: Core
+name: VBlocks
 version: ${version}
-main: org.civlabs.core.Core
-bootstrapper: org.civlabs.core.CoreBootstrapper.CoreBootstrapper
+main: me.DNFneca.VBlocks.Core
+bootstrapper: me.DNFneca.VBlocks.CoreBootstrapper.CoreBootstrapper
 api-version: '1.21'
 load: STARTUP
 folia-supported: true
@@ -11,4 +11,4 @@ dependencies:
       load: BEFORE
       required: true
 authors: [ DNFneca ]
-description: Lyphea
+description: VBlocks
