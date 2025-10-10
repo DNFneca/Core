@@ -1,8 +1,10 @@
 package me.DNFneca.VBlocks.GUI.GUIOption.GUIPlaceOption;
 
 import lombok.Getter;
+import me.DNFneca.VBlocks.GUI.GUI.GUI;
 import me.DNFneca.VBlocks.GUI.GUIItem.GUIItem;
-import me.DNFneca.VBlocks.GUI.GUIOption.GUIPlacement;
+
+import java.util.function.Function;
 
 public class GUIPlaceOption {
     @Getter
@@ -12,7 +14,9 @@ public class GUIPlaceOption {
     @Getter
     private boolean isEditable = true;
     @Getter
-    private GUIPlacement guiPlacement;
+    private Function<GUI, Integer> placeFunction;
+    @Getter
+    private Function<String, Void> searchFunction;
     @Getter
     private GUIItem guiItem;
 
@@ -23,8 +27,13 @@ public class GUIPlaceOption {
         return this;
     }
 
-    public GUIPlaceOption setGuiPlacement(GUIPlacement guiPlacement) {
-        this.guiPlacement = guiPlacement;
+    public GUIPlaceOption setPlaceFunction(Function<GUI, Integer> placeFunction) {
+        this.placeFunction = placeFunction;
+        return this;
+    }
+
+    public GUIPlaceOption setSearchFunction(Function<String, Void> searchFunction) {
+        this.searchFunction = searchFunction;
         return this;
     }
 

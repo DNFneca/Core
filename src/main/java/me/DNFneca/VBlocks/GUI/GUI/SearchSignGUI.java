@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 import static me.DNFneca.VBlocks.Manager.PacketManager.protocolManager;
@@ -19,10 +20,10 @@ import static me.DNFneca.VBlocks.Manager.PacketManager.protocolManager;
 public class SearchSignGUI {
     // Track players who have opened custom search signs
     private static final Set<UUID> playersWithActiveSearchSign = new HashSet<>();
-    private static final Map<UUID, Function<String, Void>> searchFunctionMap = new HashMap<>(0);
+    private static final Map<UUID, Consumer<String>> searchFunctionMap = new HashMap<>(0);
 
 
-    public static void openSearch(Player player, Function<String, Void> searchFunction) {
+    public static void openSearch(Player player, Consumer<String> searchFunction) {
         // Mark this player as having an active search sign
         playersWithActiveSearchSign.add(player.getUniqueId());
         searchFunctionMap.put(player.getUniqueId(), searchFunction);
@@ -61,11 +62,11 @@ public class SearchSignGUI {
         protocolManager.sendServerPacket(player, openSignPacket);
     }
 
-    public static Function<String, Void> getSearch(Player player) {
+    public static Consumer<String> getSearch(Player player) {
         return searchFunctionMap.get(player.getUniqueId());
     }
 
-    public static Function<String, Void> getSearch(UUID uuid) {
+    public static Consumer<String> getSearch(UUID uuid) {
         return searchFunctionMap.get(uuid);
     }
 

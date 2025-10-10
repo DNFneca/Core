@@ -1,6 +1,7 @@
 package me.DNFneca.VBlocks.GUI.GUIField;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public abstract class GUIListField<T> {
@@ -12,6 +13,10 @@ public abstract class GUIListField<T> {
 
     public void addFields(List<T> fields) {
         this.field.addAll(fields);
+    }
+
+    public List<T> getFields() {
+        return Collections.unmodifiableList(field);
     }
 
     public T getField(int i) {

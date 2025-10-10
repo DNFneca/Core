@@ -18,12 +18,12 @@ def git = Grgit.open(currentDir: project.rootDir)
 
 def lastTag;
 if (git.tag.list().size() == 0) {
-    lastTag = "0.1"
+    lastTag = "0.0.1"
 } else {
     lastTag = git.tag.list().findLast().name
 }
 
-def (major, minor) = (lastTag.replaceFirst(/^v/, '').split(/\./) + ['0', '0', '0']).take(2)
+def (marketing, major, minor) = (lastTag.replaceFirst(/^v/, '').split(/\./) + ['0', '0', '0']).take(3)
 
 // === Count commits since last tag (build number) ===
 def patch
@@ -45,9 +45,9 @@ def branchName = git.branch.current().name.replaceAll('[^a-zA-Z0-9._-]', '_')
 
 // === Compose version string ===
 // Format: major.minor.patch.build+timestamp-branch
-def fileVersion = "${major}.${minor}.${patch}.${buildNumber}+${timestamp}-${branchName}"
+def fileVersion = "${marketing}.${major}.${minor}.${patch}.${buildNumber}+${timestamp}-${branchName}"
 
-version = "${major}.${minor}.${patch}-${branchName}"
+version = "${marketing}.${major}.${minor}.${patch}-${branchName}"
 
 publishing {
     repositories {

@@ -58,6 +58,7 @@ public class CustomPlayerManager implements Listener {
     public CustomPlayer load(String UUID) {
         try (FileReader reader = new FileReader(Core.getInstance().getDataFolder() + "/" + UUID + ".json")) {
             CustomPlayer customPlayer = SerializerRegistry.getGson().fromJson(reader, customPlayerClass);
+            if (customPlayer == null) return null;
             addCustomPlayer(customPlayer);
             return customPlayer;
         } catch (IOException e) {

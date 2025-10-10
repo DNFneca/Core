@@ -6,11 +6,13 @@ import com.comphenix.protocol.ProtocolManager;
 import com.comphenix.protocol.events.PacketAdapter;
 import com.comphenix.protocol.events.PacketEvent;
 import com.comphenix.protocol.wrappers.BlockPosition;
+import me.DNFneca.VBlocks.Scheduler.Scheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import me.DNFneca.VBlocks.Core;
 import me.DNFneca.VBlocks.GUI.GUI.SearchSignGUI;
 
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class PacketManager {
@@ -26,7 +28,7 @@ public class PacketManager {
         protocolManager.addPacketListener(new PacketAdapter(Core.getInstance(), PacketType.Play.Client.UPDATE_SIGN) {
             @Override
             public void onPacketReceiving(PacketEvent packetEvent) {
-                Bukkit.getScheduler().runTask(Core.getInstance(), () -> {
+                Bukkit.getRegionScheduler().run(Core.getInstance(), packetEvent.getPlayer().getLocation(), scheduledTask -> {
                     Player player = packetEvent.getPlayer();
 
                     // Only process if this player has an active search sign
@@ -39,8 +41,8 @@ public class PacketManager {
                     BlockPosition blockPosition = new BlockPosition((int) player.getLocation().getX(), (int) player.getLocation().getY() - 2, (int) player.getLocation().getZ());
                     player.sendBlockChange(blockPosition.toLocation(player.getWorld()), player.getWorld().getBlockAt(blockPosition.getX(), blockPosition.getY(), blockPosition.getZ()).getBlockData());
 
-                    Function<String, Void> search = SearchSignGUI.getSearch(player);
-                    search.apply(packetEvent.getPacket().getStringArrays().read(0)[0]);
+                    Consumer<String> search = SearchSignGUI.getSearch(player);
+                    search.accept(packetEvent.getPacket().getStringArrays().read(0)[0]);
 
                     SearchSignGUI.removePlayer(player.getUniqueId());
                 });

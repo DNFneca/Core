@@ -32,6 +32,21 @@ public class CustomRegistry<T> implements Registry<T> {
     }
 
     @Override
+    public RegistryReference<T> getReference(String id) {
+        NamespacedKey namespacedKey = new NamespacedKey(key.getNamespace(), id);
+        if (!entries.containsKey(namespacedKey))
+            throw new IllegalStateException("Entry doesn't exist: " + namespacedKey);
+        return new RegistryReference<>(namespacedKey, this);
+    }
+
+    @Override
+    public RegistryReference<T> getReference(NamespacedKey key) {
+        if (!entries.containsKey(key))
+            throw new IllegalStateException("Entry doesn't exist: " + key);
+        return new RegistryReference<>(key, this);
+    }
+
+    @Override
     public T get(NamespacedKey key) {
         T value = entries.get(key);
         if (value == null)

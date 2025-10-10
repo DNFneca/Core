@@ -1,6 +1,8 @@
 package me.DNFneca.VBlocks.GUI.GUI;
 
 import lombok.Getter;
+import me.DNFneca.VBlocks.Manager.RegistryManager;
+import me.DNFneca.VBlocks.Registry.RegistryReference;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
@@ -94,21 +96,19 @@ public abstract class GUI {
         }
     }
 
-    private void placeOption(GUIPlaceOption option) {
-        Integer slot = option.getGuiPlacement().getSlotFunction().apply(this);
-        if (slot == null || slot == -1) return;
+    private void placeOption(RegistryReference<GUIPlaceOption> optionReference) {
+        GUIPlaceOption option = optionReference.value();
+        Integer slot = option.getPlaceFunction().apply(this);
+        if (slot == null || slot < 0 || slot > getSize()) return;
         items.putField(slot, option.getGuiItem());
     }
 
     private void placeOptions() {
         if (placementOptions.isEmpty()) return;
-        for (GUIPlaceOption placement : GUIPlaceOptions.GUIPlaceOptions.values()) {
+        for (RegistryReference<GUIPlaceOption> placement : placementOptions.getFields()) {
             placeOption(placement);
         }
     }
-
-
-
 
 
     public GUI setParentGUI(GUI parentGUI) {
@@ -134,9 +134,17 @@ public abstract class GUI {
         return current; // either null or the first different type
     }
 
+    public boolean canGoNext() {
+        return this.getChildGUI() != null;
+    }
+
     public void next(Player player) {
         if (this.getChildGUI() == null) return;
         this.getChildGUI().open(player);
+    }
+
+    public boolean canGoBack() {
+        return this.getParentGUI() != null;
     }
 
     public void back(Player player) {

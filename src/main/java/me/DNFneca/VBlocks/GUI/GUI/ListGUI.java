@@ -20,6 +20,8 @@ public class ListGUI extends GUI {
     public ListGUI(Component title, int size, List<ItemStack> items) {
         super(title, size);
         this.getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_EXIT);
+        this.getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_BACK);
+        this.getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_NEXT);
         this.getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_SEARCH);
         this.getPlacementOptions().addField(GUIPlaceOptions.SHOULD_PLACE_BACK_TO_DIFFERENT_MENU);
         show.addAll(items);
@@ -42,11 +44,12 @@ public class ListGUI extends GUI {
                 itemCount++;
             }
         }
-        if (show.size() > getSize() - (18 + (getSize()/9 - 2) * 2)) {
-            this.getItems().putField(getSize() - 1, new GUIItem(Material.ARROW, "Next").addOnClick((gui) -> next((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN));
-        }
-
         super.open(player);
+    }
+
+    @Override
+    public boolean canGoNext() {
+        return !(getSize() - (18 + (getSize()/9 - 2) * 2) - show.size() > 0);
     }
 
     public void next(Player player) {

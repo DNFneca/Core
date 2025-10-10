@@ -57,7 +57,7 @@ public class ScrollableHorizontalGUI extends GUI {
 
         if (scrollIndex == 0) {
             if (getParentGUI() == null) {
-                this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.value().getGuiPlacement().getSlotFunction().apply(this));
+                this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.value().getPlaceFunction().apply(this));
                 getPlacementOptions().removeField(SCROLLABLE_HORIZONTAL_BACK);
             } else {
                 getPlacementOptions().addField(SCROLLABLE_HORIZONTAL_BACK);
@@ -65,7 +65,7 @@ public class ScrollableHorizontalGUI extends GUI {
         }
 
         if (visibleItems.size() < (itemIndex + offset)) {
-            this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.value().getGuiPlacement().getSlotFunction().apply(this));
+            this.getItems().removeField(SCROLLABLE_HORIZONTAL_BACK.value().getPlaceFunction().apply(this));
             getPlacementOptions().removeField(SCROLLABLE_HORIZONTAL_BACK);
         } else {
             getPlacementOptions().addField(SCROLLABLE_HORIZONTAL_BACK);

@@ -57,14 +57,14 @@ public class ScrollableVerticalGUI extends GUI {
 
         if (scrollIndex == 0) {
             if (getParentGUI() == null) {
-                this.getItems().removeField(SCROLLABLE_VERTICAL_BACK.value().getGuiPlacement().getSlotFunction().apply(this));
+                this.getItems().removeField(SCROLLABLE_VERTICAL_BACK.value().getPlaceFunction().apply(this));
                 getPlacementOptions().removeField(SCROLLABLE_VERTICAL_BACK);
             } else {
                 getPlacementOptions().addField(SCROLLABLE_VERTICAL_BACK);
             }
         }
         if (visibleItems.size() < (itemIndex + offset)) {
-            this.getItems().removeField(SCROLLABLE_VERTICAL_NEXT.value().getGuiPlacement().getSlotFunction().apply(this));
+            this.getItems().removeField(SCROLLABLE_VERTICAL_NEXT.value().getPlaceFunction().apply(this));
             getPlacementOptions().removeField(SCROLLABLE_VERTICAL_NEXT);
         } else {
             getPlacementOptions().addField(SCROLLABLE_VERTICAL_NEXT);
