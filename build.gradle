@@ -11,10 +11,11 @@ plugins {
     id 'maven-publish'
 }
 
-group = 'org.civlabs'
+group = 'me.dnfneca'
+
+// === Get latest tag (fallback to 0.1.0 if none exist) ===
 def git = Grgit.open(currentDir: project.rootDir)
 
-def commitsCount = git.log().size()
 def lastTag;
 if (git.tag.list().size() == 0) {
     lastTag = "0.0.1"
@@ -22,13 +23,37 @@ if (git.tag.list().size() == 0) {
     lastTag = git.tag.list().findLast().name
 }
 
-version = "${lastTag}.${commitsCount}"
+def (marketing, major, minor) = (lastTag.replaceFirst(/^v/, '').split(/\./) + ['0', '0', '0']).take(3)
+
+// === Count commits since last tag (build number) ===
+def patch
+try {
+    patch = git.log { range(lastTag, 'HEAD') }.size()
+} catch (ignored) {
+    patch = git.log().size()
+}
+
+def buildFile = file("${rootDir}/.build-number.txt")
+def buildNumber = buildFile.exists() ? buildFile.text.toInteger() + 1 : 1
+buildFile.text = buildNumber.toString()
+
+// === Generate timestamp (UTC ISO-like format) ===
+def timestamp = new Date().format("yyyyMMdd'T'HHmmss", TimeZone.getTimeZone("UTC"))
+
+// === Get current branch name ===
+def branchName = git.branch.current().name.replaceAll('[^a-zA-Z0-9._-]', '_')
+
+// === Compose version string ===
+// Format: major.minor.patch.build+timestamp-branch
+def fileVersion = "${marketing}.${major}.${minor}.${patch}.${buildNumber}+${timestamp}-${branchName}"
+
+version = "${marketing}.${major}.${minor}.${patch}-${branchName}"
 
 publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/Emergent-Civilization/Core")
+            url = uri("https://maven.pkg.github.com/DNFneca/VBlocks")
             credentials {
                 username = project.findProperty("gpr.user")
                 password = project.findProperty("gpr.key")
@@ -38,7 +63,7 @@ publishing {
     publications {
         gpr(MavenPublication) {
             from components.java
-            artifactId = 'core'
+            artifactId = 'vblocks'
         }
     }
 }
@@ -99,8 +124,8 @@ shadowJar {
 
     configurations = [project.configurations.shadow]
 
-    relocate 'co.aikar.commands', 'org.civlabs.core.acf'
-    relocate 'co.aikar.locales', 'org.civlabs.core.locales'
+    relocate 'co.aikar.commands', 'me.dnfneca.vblocks.acf'
+    relocate 'co.aikar.locales', 'me.dnfneca.vblocks.locales'
 }
 
 tasks {
@@ -131,18 +156,18 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.processResources {
-    filesMatching("plugin.yml") {
+    filesMatching("paper-plugin.yml") {
         expand(
-                version: project.version
+                version: fileVersion
         )
     }
 }
 
 processResources {
-    def props = [version: version]
+    def props = [version: fileVersion]
     inputs.properties props
     filteringCharset 'UTF-8'
-    filesMatching('plugin.yml') {
+    filesMatching('paper-plugin.yml') {
         expand props
     }
 }
